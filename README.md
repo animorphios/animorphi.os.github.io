@@ -33,7 +33,7 @@
 
 ## Клиентские работы
 
-- Блок «Работы для клиентов» в `index.html` (`<div class="work clients">`): SMART Business Planner, BLOGfinity, IMFINITY Immobilien, Callfinity AI. Карточки со ссылками на публичные сайты клиентов.
+- Блок «Работы для клиентов» в `index.html` (`<div class="work clients">`): SMART Business Planner, BLOGfinity, IMFINITY Immobilien, Callfinity AI, SHU AGENCY (Telegram-бот, без ссылки и без скриншота), YOUR BEAUTY CODE (лендинг онлайн-курса, из репо ybc-landing; без ссылки, пока сайт тестовый). Карточки со ссылками на публичные сайты клиентов.
 - **R должен подтвердить у каждого клиента, что он не против упоминания.** Если кто-то против, удалить его карточку из блока.
 - В описаниях нет имён людей и контактов. Скриншоты сайтов клиентов (`assets/client-*.jpg`, снимки из `freelance/preview/case-screens/`, сжаты до 1400 px) стоят фоном карточек под тёмным градиентом. Класс `has-shot` и переменная `--shot` в `index.html` задают фон; чтобы убрать, уберите оба. Перед публикацией новых кадров проверить: нет лиц, почт, телефонов, ключей и балансов.
 - Скриншоты JARVIS и AI-генерации берутся только из `freelance/preview/case-screens/`, и только кадры без личных данных.
