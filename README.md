@@ -1,23 +1,32 @@
-# Animorphi — портфолио
+# Animorphi portfolio
 
-Статичный сайт-портфолио (EN/UA/RU), публикуется через GitHub Pages: https://animorphios.github.io/animorphi.os.github.io/
+![Animorphi](assets/og.jpg)
 
-Контакты задаются в объекте `CONTACTS` в начале скрипта в `index.html`.
+Portfolio site for Animorphi: websites, automation and AI video.
 
-Языки: `I18N` в `index.html`, словари `en` и `uk` (русский берётся из разметки). Английский открывается по умолчанию; выбор посетителя сохраняется в `localStorage`, а `?lang=uk` открывает украинскую версию. Новый текст добавляйте сразу во все три языка, иначе кнопка покажет старый текст.
+**[Open the site](https://animorphios.github.io/animorphi.os.github.io/)**
 
-Анимации: GSAP 3.15 (ScrollTrigger, SplitText) и Lenis 1.3.26 лежат локально в `assets/vendor/`, эффекты в духе React Bits (Aurora, Shiny Text, Spotlight Card, Magnet) написаны на чистом CSS/JS. При «уменьшить движение» в системе анимации отключаются.
+## Features
 
-## Без цен
+- Three languages: English, Ukrainian and Russian. The choice is saved, and `?lang=uk` opens a specific version.
+- Scroll animations with GSAP and smooth scrolling with Lenis. They turn off when the visitor prefers reduced motion.
+- Interface previews of my own products, built in plain HTML and CSS.
+- Service links that open Telegram with a message already started in the visitor's language.
+- No framework and no build step.
 
-На сайте нет цен и скидок: стоимость обсуждается в личных сообщениях. Под каждой услугой ссылка `data-ask="<ключ названия>"`, она открывает Telegram из `CONTACTS` с готовым началом сообщения на языке посетителя (`ask.label`, `ask.msg` в словарях; русский в `I18N.ru`).
+## Run it locally
 
-## Клиентские работы
+```bash
+python3 -m http.server 8000
+```
 
-- Блок «Работы для клиентов» в `index.html` (`<div class="work clients">`): SMART Business Planner, BLOGfinity, IMFINITY Immobilien, Callfinity AI, SHU AGENCY (Telegram-бот, без ссылки и без скриншота), YOUR BEAUTY CODE (лендинг онлайн-курса, из репо ybc-landing; без ссылки, пока сайт тестовый). Карточки со ссылками на публичные сайты клиентов.
-- **R должен подтвердить у каждого клиента, что он не против упоминания.** Если кто-то против, удалить его карточку из блока.
-- В описаниях нет имён людей и контактов. Скриншоты сайтов клиентов (`assets/client-*.jpg`, снимки из `freelance/preview/case-screens/`, сжаты до 1400 px) стоят фоном карточек под тёмным градиентом. Класс `has-shot` и переменная `--shot` в `index.html` задают фон; чтобы убрать, уберите оба. Перед публикацией новых кадров проверить: нет лиц, почт, телефонов, ключей и балансов.
-- Скриншоты JARVIS и AI-генерации берутся только из `freelance/preview/case-screens/`, и только кадры без личных данных.
-- Блок «Популярные ролики» (`<div class="reel-grid">`): топ-4 TikTok по просмотрам, снимок от 11 октября 2026, цифры переписаны вручную (`freelance/preview/top-videos.md`). Чтобы обновить, заново снять цифры, поменять даты снимка в тексте и значения `top.v1`–`top.v4` во всех языках. Беззвучные клипы `assets/clips/clip-1…4.webm|.mp4` (10 секунд, 480×640, петля с наложением в конце) и постеры `clip-1…4.jpg` сделаны ffmpeg из выгрузки роликов R, обрезка 3:4 сверху (так уходит надпись в нижней части кадра). Исходники лежат в `freelance/tiktok/animorphi/`. Instagram не добавлен: там лайки, а не просмотры.
-- Блок «Статистика в соцсетях»: суммы за 1,5 месяца из аналитики Animorphi (снимок 12 октября 2026): просмотры и подписчики, все платформы вместе. Цифры вписаны вручную в разметку и в `soc.*` обоих языков.
-- Моки интерфейса в блоке «Работы» (Animorphi, JARVIS OS) собраны из HTML и CSS, тексты берутся из словарей `mk.*` и `jv.*` на трёх языках. Старые картинки `assets/jarvis-assistant.jpg` и `assets/ai-video-dashboard.jpg` на сайт не выводятся, файлы оставлены в репо. Карточки собственных продуктов помечены метой «beta», технологические теги с них убраны.
+Then open `http://localhost:8000`.
+
+## Structure
+
+| Path | What it holds |
+|---|---|
+| `index.html` | Page, styles, scripts and translations (`I18N`) |
+| `assets/` | Images, video clips and vendored libraries |
+
+Contacts are set in the `CONTACTS` object in `index.html`. Add new text to all three languages.
