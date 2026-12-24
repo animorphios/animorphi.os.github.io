@@ -93,7 +93,7 @@
      все буквы — маленькие заглавные, одинаково для RU и EN. Сделано свойством
      шрифта, а не Unicode-символами генератора: у тех нет кириллицы, они
      рисуются чужими шрифтами вперемешку, и их не читают поиск и экранные чтецы. */
-  h1, h2, h3, .sc, .price b, .pipeline div, .chips span { font-variant-caps: all-small-caps; letter-spacing: 0.05em; }
+  h1, h2, h3, .sc, .pipeline div, .chips span { font-variant-caps: all-small-caps; letter-spacing: 0.05em; }
 
   /* ---------- nav ---------- */
   .nav {
@@ -358,15 +358,11 @@
   .terms-list li::before { content: ""; flex: none; width: 5px; height: 5px; transform: rotate(45deg) translateY(-2px); background: var(--violet-bright); box-shadow: 0 0 8px var(--violet); }
   .faq-item h3 { font-family: var(--font-display); font-size: 18px; font-weight: 400; line-height: 1.35; margin-bottom: 10px; }
   .faq-item p { color: var(--text-2); font-size: 15px; font-weight: 300; }
-  .price { margin-top: auto; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; padding-top: 18px; border-top: 1px solid rgba(196, 181, 253, 0.08); }
-  .price b { font-family: var(--font-display); font-size: 26px; font-weight: 400; white-space: nowrap; }
-  .price span { font-family: var(--font-display); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-3); }
-  .price .cost { display: flex; flex-direction: column; gap: 4px; }
-  .price .side { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; text-align: right; white-space: nowrap; }
-  .price .row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
-  .price s { font-family: var(--font-display); font-size: 16px; font-weight: 300; color: var(--text-3); text-decoration-thickness: 1px; }
-  .price .side s { font-size: 12px; letter-spacing: 0.12em; margin-right: 4px; }
-  .price .off { font-family: var(--font-display); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--violet-bright); margin-top: 6px; }
+  .ask-row { margin-top: auto; padding-top: 18px; border-top: 1px solid rgba(196, 181, 253, 0.08); }
+  .ask { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-family: var(--font-display); font-size: 14px; color: var(--violet-bright); text-decoration: none; transition: color 0.25s; }
+  .ask i { font-style: normal; transition: transform 0.25s; }
+  .ask:hover { color: #fff; }
+  .ask:hover i { transform: translateX(4px); }
 
   .subhead { margin: 56px 0 22px; }
   .subhead p { color: var(--text-2); font-size: 15px; font-weight: 300; margin-top: 10px; }
@@ -479,8 +475,6 @@
   }
   .combo h3 { font-family: var(--font-display); font-size: 24px; font-weight: 400; margin-top: 10px; }
   .combo p { color: var(--text-2); font-size: 15px; margin-top: 4px; font-weight: 300; }
-  .combo .amount { font-family: var(--font-display); font-size: 32px; font-weight: 300; }
-  .combo .amount s { font-size: 16px; color: var(--text-3); margin-left: 10px; }
 
   /* work */
   .work { display: grid; gap: 20px; }
@@ -723,7 +717,7 @@
             <li data-i18n="s1.l2">Русская и английская версии</li>
             <li data-i18n="s1.l3">Форма заявок и хостинг</li>
           </ul>
-          <div class="price"><div class="cost"><div class="row"><s data-i18n="s1.old">от $350</s><b data-i18n="s1.price">от $245</b></div><span class="off" data-i18n="off.label">−30% за первый заказ</span></div></div>
+          <div class="ask-row"><a class="ask" data-ask="s1.title" href="#contact" target="_blank" rel="noopener"><span data-i18n="ask.label">Обсудить в Telegram</span><i aria-hidden="true">→</i></a></div>
         </article>
 
         <article class="card service reveal">
@@ -736,7 +730,7 @@
             <li data-i18n="s2.l2">Ответы на частые вопросы с ИИ</li>
             <li data-i18n="s2.l3">Можно подключить CRM и запись</li>
           </ul>
-          <div class="price"><div class="cost"><div class="row"><s data-i18n="s2.old">от $100</s><b data-i18n="s2.price">от $70</b></div><span class="off" data-i18n="off.label">−30% за первый заказ</span></div><div class="side"><span><s>$400</s> <span data-i18n="s2.time">$280 с CRM и записью</span></span></div></div>
+          <div class="ask-row"><a class="ask" data-ask="s2.title" href="#contact" target="_blank" rel="noopener"><span data-i18n="ask.label">Обсудить в Telegram</span><i aria-hidden="true">→</i></a></div>
         </article>
 
         <article class="card service reveal">
@@ -749,7 +743,7 @@
             <li data-i18n="s3.l2">Обновляется автоматически</li>
             <li data-i18n="s3.l3">Понятные графики без Excel</li>
           </ul>
-          <div class="price"><div class="cost"><div class="row"><s data-i18n="s3.old">от $300</s><b data-i18n="s3.price">от $210</b></div><span class="off" data-i18n="off.label">−30% за первый заказ</span></div></div>
+          <div class="ask-row"><a class="ask" data-ask="s3.title" href="#contact" target="_blank" rel="noopener"><span data-i18n="ask.label">Обсудить в Telegram</span><i aria-hidden="true">→</i></a></div>
         </article>
 
         <article class="card service reveal">
@@ -762,7 +756,7 @@
             <li data-i18n="s4.l2">Озвучка и субтитры</li>
             <li data-i18n="s4.l3">Ваш бренд в кадре</li>
           </ul>
-          <div class="price"><div class="cost"><div class="row"><s data-i18n="s4.old">от $100</s><b data-i18n="s4.price">от $70</b></div><span class="off" data-i18n="off.label">−30% за первый заказ</span></div><div class="side"><span><s>$450</s> <span data-i18n="s4.time">$315 за 5 роликов</span></span></div></div>
+          <div class="ask-row"><a class="ask" data-ask="s4.title" href="#contact" target="_blank" rel="noopener"><span data-i18n="ask.label">Обсудить в Telegram</span><i aria-hidden="true">→</i></a></div>
         </article>
 
         <article class="card service reveal">
@@ -775,7 +769,7 @@
             <li data-i18n="s8.l2">Форма заявки или кнопка записи</li>
             <li data-i18n="s8.l3">Адаптив под телефон</li>
           </ul>
-          <div class="price"><div class="cost"><div class="row"><s data-i18n="s8.old">от $150</s><b data-i18n="s8.price">от $105</b></div><span class="off" data-i18n="off.label">−30% за первый заказ</span></div></div>
+          <div class="ask-row"><a class="ask" data-ask="s8.title" href="#contact" target="_blank" rel="noopener"><span data-i18n="ask.label">Обсудить в Telegram</span><i aria-hidden="true">→</i></a></div>
         </article>
         <article class="card service reveal">
           <div class="svc-anim" aria-hidden="true"><svg viewBox="0 0 300 260" preserveAspectRatio="xMidYMid meet"><g data-t="0"><rect class="f" x="30" y="36" width="150" height="40" rx="14"/><rect class="t" x="46" y="52" width="110" height="6" rx="3"/></g><g data-t="0.8"><circle class="k" cx="50" cy="114" r="4"/><circle class="k" cx="64" cy="114" r="4"/><circle class="k" cx="78" cy="114" r="4"/></g><g data-t="1.4"><rect class="s" x="120" y="96" width="150" height="52" rx="14"/><rect class="t" x="136" y="112" width="118" height="6" rx="3"/><rect class="t" x="136" y="126" width="82" height="6" rx="3"/></g><g data-t="2.0"><rect class="f" x="30" y="170" width="240" height="56" rx="8"/></g><g data-t="2.4"><rect class="k" x="46" y="186" width="100" height="26" rx="6"/><path class="draw" d="M190 199 L199 208 L216 188"/></g></svg></div>
@@ -787,18 +781,18 @@
             <li data-i18n="s7.l2">Отвечает по прайсу и FAQ</li>
             <li data-i18n="s7.l3">Записывает клиентов</li>
           </ul>
-          <div class="price"><div class="cost"><div class="row"><s data-i18n="s7.old">от $500</s><b data-i18n="s7.price">от $350</b></div><span class="off" data-i18n="off.label">−30% за первый заказ</span></div></div>
+          <div class="ask-row"><a class="ask" data-ask="s7.title" href="#contact" target="_blank" rel="noopener"><span data-i18n="ask.label">Обсудить в Telegram</span><i aria-hidden="true">→</i></a></div>
         </article>
       </div>
 
       <div class="combo reveal">
         <div class="svc-anim" aria-hidden="true"><svg viewBox="0 0 360 170" preserveAspectRatio="xMidYMid meet"><g data-t="0"><rect class="s" x="0" y="22" width="132" height="120" rx="10"/><rect class="f" x="0" y="22" width="132" height="22" rx="10"/><circle class="k" cx="12" cy="33" r="3"/><circle class="k" cx="22" cy="33" r="3"/></g><g data-t="0.4"><rect class="t" x="14" y="56" width="78" height="6" rx="3"/><rect class="f" x="14" y="70" width="104" height="40" rx="5"/></g><g data-t="0.9"><rect class="k" x="14" y="118" width="54" height="14" rx="7"/><circle class="ring" cx="41" cy="125" r="9" fill="none" stroke="#c4b5fd" stroke-width="1.5"/></g><g data-t="1.2"><path class="draw" d="M146 84 H180 M174 78 L182 84 L174 90"/></g><g data-t="1.8"><rect class="f" x="192" y="26" width="150" height="46" rx="14"/><rect class="t" x="208" y="40" width="118" height="6" rx="3"/><rect class="t" x="208" y="54" width="84" height="6" rx="3"/></g><g data-t="2.3"><path class="draw" d="M267 76 V100 M261 94 L267 100 L273 94"/></g><g data-t="2.7"><rect class="s" x="192" y="104" width="150" height="58" rx="10"/><rect class="k" x="206" y="118" width="62" height="14" rx="7"/><rect class="t" x="206" y="142" width="120" height="6" rx="3"/></g><g data-t="3.1"><circle class="ring" cx="237" cy="125" r="10" fill="none" stroke="#c4b5fd" stroke-width="1.5"/></g></svg></div>
         <div>
-          <div class="wide shiny" data-i18n="combo.eyebrow">Выгоднее всего</div>
+          <div class="wide shiny" data-i18n="combo.eyebrow">Всё вместе</div>
           <h3 data-i18n="combo.title">Сайт + бот для заявок</h3>
           <p data-i18n="combo.text">Сайт приводит клиентов, бот сам принимает заявки и пишет вам в Telegram.</p>
         </div>
-        <div class="amount"><span class="crystal">$399</span><s>$500</s></div>
+        <a class="btn btn-ghost" data-ask="combo.title" href="#contact" target="_blank" rel="noopener" data-i18n="ask.label">Обсудить в Telegram</a>
       </div>
 
       <div class="subhead reveal">
@@ -817,7 +811,7 @@
             <li data-i18n="s5.l2">Хостинг и обновления</li>
             <li data-i18n="s5.l3">Небольшие доработки сайта или бота</li>
           </ul>
-          <div class="price"><div class="cost"><b data-i18n="s5.price">от $60/мес</b></div><div class="side"><span data-i18n="s5.time">подписка</span></div></div>
+          <div class="ask-row"><a class="ask" data-ask="s5.title" href="#contact" target="_blank" rel="noopener"><span data-i18n="ask.label">Обсудить в Telegram</span><i aria-hidden="true">→</i></a></div>
         </article>
 
         <article class="card service reveal">
@@ -830,7 +824,7 @@
             <li data-i18n="s6.l2">Reels, TikTok и Shorts</li>
             <li data-i18n="s6.l3">В стиле вашего бренда</li>
           </ul>
-          <div class="price"><div class="cost"><b data-i18n="s6.price">от $650/мес</b></div><div class="side"><span data-i18n="s6.time">подписка</span></div></div>
+          <div class="ask-row"><a class="ask" data-ask="s6.title" href="#contact" target="_blank" rel="noopener"><span data-i18n="ask.label">Обсудить в Telegram</span><i aria-hidden="true">→</i></a></div>
         </article>
 
       </div>
@@ -840,11 +834,9 @@
         <h3 data-i18n="terms.title">Условия работы</h3>
         <ul class="terms-list">
           <li data-i18n="terms.l1">Предоплата 50% до старта, остаток 50% после сдачи.</li>
-          <li data-i18n="terms.l2">Комбо «сайт + лид-бот» — одна цена за сайт и бота вместе.</li>
-          <li data-i18n="terms.l4">Два раунда правок входят в стоимость.</li>
+          <li data-i18n="terms.l4">Два раунда правок включены.</li>
           <li data-i18n="terms.l5">30 дней после сдачи я бесплатно исправляю ошибки.</li>
-          <li data-i18n="terms.l6">Дальше по желанию поддержка от $60 в месяц.</li>
-          <li data-i18n="terms.l7">−30% на первый разовый заказ для всех клиентов. На ежемесячные подписки не распространяется.</li>
+          <li data-i18n="terms.l6">Дальше по желанию могу взять сайт или бота на поддержку.</li>
         </ul>
       </div>
     </div>
@@ -1075,7 +1067,7 @@
       </div>
       <div class="steps">
         <div class="card step reveal"><div class="num crystal">01</div><h3 data-i18n="st1.t">Короткий бриф</h3><p data-i18n="st1.p">Пишете в Telegram или WhatsApp, за 15 минут разбираем задачу.</p></div>
-        <div class="card step reveal"><div class="num crystal">02</div><h3 data-i18n="st2.t">Цена и план</h3><p data-i18n="st2.p">Присылаю фиксированную цену и план. Предоплата 50%.</p></div>
+        <div class="card step reveal"><div class="num crystal">02</div><h3 data-i18n="st2.t">Решение и план</h3><p data-i18n="st2.p">Присылаю решение и план, стоимость согласуем в личных сообщениях. Предоплата 50%.</p></div>
         <div class="card step reveal"><div class="num crystal">03</div><h3 data-i18n="st3.t">Первый вариант</h3><p data-i18n="st3.p">Показываю рабочую версию, вносим правки вместе.</p></div>
         <div class="card step reveal"><div class="num crystal">04</div><h3 data-i18n="st4.t">Запуск</h3><p data-i18n="st4.p">Запускаю, передаю доступы и объясняю, как всем пользоваться.</p></div>
       </div>
@@ -1096,16 +1088,16 @@
           <p data-i18n="faq.a1">Короткое описание задачи, ваши материалы (тексты, логотип, фото) и доступы к сервисам, с которыми будем работать. Остальное согласуем в переписке.</p>
         </article>
         <article class="card faq-item reveal">
-          <h3 data-i18n="faq.q2">Как устроена оплата?</h3>
-          <p data-i18n="faq.a2">50% до старта, остаток после сдачи. Способ оплаты и реквизиты согласуем перед стартом.</p>
+          <h3 data-i18n="faq.q2">Сколько это стоит?</h3>
+          <p data-i18n="faq.a2">Зависит от задачи. Напишите мне в Telegram, что нужно, и я лично отвечу, что можно сделать и сколько это будет стоить. Оплата: 50% до старта, остаток после сдачи.</p>
         </article>
         <article class="card faq-item reveal">
           <h3 data-i18n="faq.q3">Что входит после сдачи?</h3>
-          <p data-i18n="faq.a3">Два раунда правок и 30 дней бесплатных исправлений ошибок. Дальше по желанию поддержка от $60 в месяц.</p>
+          <p data-i18n="faq.a3">Два раунда правок и 30 дней бесплатных исправлений ошибок. Дальше по желанию могу взять проект на поддержку.</p>
         </article>
         <article class="card faq-item reveal">
           <h3 data-i18n="faq.q4">Что, если у меня уже есть сайт или бот?</h3>
-          <p data-i18n="faq.a4">Напишите, что есть и что хотите изменить. Сначала посмотрю и предложу вариант с ценой в долларах.</p>
+          <p data-i18n="faq.a4">Напишите, что есть и что хотите изменить. Сначала посмотрю и предложу вариант.</p>
         </article>
       </div>
     </div>
@@ -1119,7 +1111,7 @@
         <div>
           <div class="wide" data-i18n="contact.eyebrow">Контакты</div>
           <h2 data-split="words" data-i18n-html="contact.title">Есть задача? <span class="crystal">Давайте обсудим</span></h2>
-          <p data-i18n="contact.lead">Опишите, что нужно, в паре предложений. Отвечу в течение дня и предложу решение с ценой.</p>
+          <p data-i18n="contact.lead">Опишите, что нужно, в паре предложений. Все вопросы, в том числе о стоимости, решаем в личных сообщениях. Отвечу в течение дня.</p>
           <div class="cta">
             <a class="btn btn-primary" id="c-telegram" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.6 18.7 19.8c-.2 1.1-.9 1.4-1.8.9l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.6l-4.8-1.5c-1-.3-1.1-1 .2-1.5L20.6 3.3c.9-.3 1.6.2 1.3 1.3z"/></svg>
@@ -1198,6 +1190,7 @@
       "jv.ph": "Ask Jarvis...",
       "jv.foot": "Answers come from a snapshot of your vault, with no invented facts",
       "jv.close": "close",
+      "ask.label": "Discuss on Telegram", "ask.msg": "Hi! I'm interested in: {x}. Here is what I need: ",
       "nav.services": "Services", "nav.work": "Work", "nav.process": "Process", "nav.contact": "Contact",
       "cue": "scroll",
       "hero.title": "Websites, automation and <strong class=\"crystal\">AI video</strong> for business",
@@ -1207,47 +1200,37 @@
       "services.lead": "One-off projects and monthly services that cover most of what a small business needs online.",
       "s1.title": "Website", "s1.text": "A modern site that sells and looks great on a phone.",
       "s1.l1": "Design that fits your brand", "s1.l2": "Russian and English versions", "s1.l3": "Lead form and hosting",
-      "s1.old": "from $350", "s1.price": "from $245", "off.label": "−30% off your first order",
       "s2.title": "Telegram bot", "s2.text": "A Telegram bot that answers clients and collects orders for you.",
       "s2.l1": "Orders in Telegram, with alerts for you", "s2.l2": "AI answers to common questions", "s2.l3": "CRM and booking can be added",
-      "s2.old": "from $100", "s2.price": "from $70", "s2.time": "$280 with CRM and booking",
       "s3.title": "Dashboard", "s3.text": "All your business numbers on one screen, available on your phone.",
       "s3.l1": "Sales, leads, social media", "s3.l2": "Updates automatically", "s3.l3": "Clear charts instead of Excel",
-      "s3.old": "from $300", "s3.price": "from $210",
       "s4.title": "AI video", "s4.text": "A 9:16 ad video up to 1 minute for Reels, TikTok and Shorts. We invent the characters, the world and the mood together: your brand comes alive, and viewers stay hooked until the last second.",
       "s4.l1": "Script, frames and animation", "s4.l2": "Voice-over and subtitles", "s4.l3": "Your brand in the shot",
-      "s4.old": "from $100", "s4.price": "from $70", "s4.time": "$315 for 5 videos",
       "s8.title": "Landing page", "s8.text": "One page built for one goal: a lead, a sale or a booking.",
       "s8.l1": "One clear offer", "s8.l2": "Lead form or booking button", "s8.l3": "Mobile-friendly layout",
-      "s8.old": "from $150", "s8.price": "from $105",
       "terms.eyebrow": "Terms", "terms.title": "Working terms",
       "terms.l1": "50% prepayment before the start, the remaining 50% after delivery.",
-      "terms.l2": "Combo “website + lead bot”: one price for the site and the bot together.",
       "terms.l4": "Two rounds of revisions are included.",
       "terms.l5": "For 30 days after delivery I fix bugs free of charge.",
-      "terms.l6": "After that, optional support from $60 a month.",
-      "terms.l7": "30% off your first one-time order for every client. Monthly subscriptions are not included.",
+      "terms.l6": "After that, I can keep supporting your site or bot if you want.",
       "faq.eyebrow": "FAQ", "faq.title": "Frequently asked questions",
       "faq.q1": "What do you need from me to start?",
       "faq.a1": "A short description of the task, your materials (text, logo, photos) and access to the services we will use. We agree on the rest in our chat.",
-      "faq.q2": "How does payment work?",
-      "faq.a2": "50% before the start, the rest after delivery. We agree on the payment method and details before we begin.",
+      "faq.q2": "How much does it cost?",
+      "faq.a2": "It depends on the task. Message me on Telegram and I will personally tell you what can be done and what it will cost. Payment is 50% before the start and the rest after delivery.",
       "faq.q3": "What is included after delivery?",
-      "faq.a3": "Two rounds of revisions and 30 days of free bug fixes. After that, optional support from $60 a month.",
+      "faq.a3": "Two rounds of revisions and 30 days of free bug fixes. After that, I can keep supporting the project if you want.",
       "faq.q4": "What if I already have a website or bot?",
-      "faq.a4": "Tell me what you have and what you want to change. I will look first and suggest an option with a price in US dollars.",
-      "combo.eyebrow": "Best value", "combo.title": "Website + lead bot",
+      "faq.a4": "Tell me what you have and what you want to change. I will look first and suggest an option.",
+      "combo.eyebrow": "All in one", "combo.title": "Website + lead bot",
       "combo.text": "The site brings clients, the bot takes their requests and messages you on Telegram.",
       "monthly.eyebrow": "Monthly", "monthly.lead": "To keep everything running and bringing in clients after launch.",
       "s5.title": "Support plan", "s5.text": "Your site or bot stays in working order, and I make the changes.",
       "s5.l1": "Text, price and photo edits", "s5.l2": "Hosting and updates", "s5.l3": "Small improvements to the site or bot",
-      "s5.price": "from $60/mo", "s5.time": "subscription",
       "s6.title": "AI content subscription", "s6.text": "Fresh social media videos every month, no filming.",
       "s6.l1": "10–12 videos a month", "s6.l2": "Reels, TikTok and Shorts", "s6.l3": "In your brand's style",
-      "s6.price": "from $650/mo", "s6.time": "subscription",
       "s7.title": "AI assistant", "s7.text": "A bot that knows your prices and FAQ and books clients by itself.",
       "s7.l1": "In Telegram or on your site", "s7.l2": "Answers from your price list and FAQ", "s7.l3": "Books clients",
-      "s7.old": "from $500", "s7.price": "from $350",
       "work.eyebrow": "Work", "work.title": "My own products and projects",
       "work.lead": "Complex systems I built from scratch and use myself.",
       "c1.eyebrow": "AI video · automation",
@@ -1283,15 +1266,16 @@
       "chip.1": "AI videos", "chip.2": "Dashboards", "chip.3": "Websites", "chip.4": "Automation", "chip.5": "Telegram bots",
       "process.eyebrow": "Process", "process.title": "Four steps from idea to launch",
       "st1.t": "Quick brief", "st1.p": "Message me on Telegram or WhatsApp, and we sort out the task in 15 minutes.",
-      "st2.t": "Price and plan", "st2.p": "I send a fixed price and a plan. 50% upfront.",
+      "st2.t": "Solution and plan", "st2.p": "I send a solution and a plan, and we agree on the cost in private messages. 50% upfront.",
       "st3.t": "First version", "st3.p": "I show a working version and we refine it together.",
       "st4.t": "Launch", "st4.p": "I launch it, hand over access and show you how everything works.",
       "contact.eyebrow": "Contact", "contact.title": "Have a task? <span class=\"crystal\">Let’s talk</span>",
-      "contact.lead": "Describe what you need in a couple of sentences. I reply within a day with a solution and a price.",
+      "contact.lead": "Describe what you need in a couple of sentences. We discuss all questions, including the cost, in private messages. I reply within a day.",
       "meta.title": "Animorphi — websites, automation and AI video",
       "meta.desc": "Animorphi AI Content Labs: websites, business automation, dashboards and AI video. Ideas transform reality."
     },
     uk: {
+      "ask.label": "Обговорити в Telegram", "ask.msg": "Вітаю! Мене цікавить: {x}. Що потрібно: ",
       "mk.h": "Ролики",
       "mk.sub": "Перестворіть ролик за референсом або почніть власну історію з нуля.",
       "mk.collapse": "Згорнути",
@@ -1345,47 +1329,38 @@
       "s1.l1": "Дизайн під ваш бренд",
       "s1.l2": "Українська та англійська версії",
       "s1.l3": "Форма заявок і хостинг",
-      "s1.old": "від $350", "s1.price": "від $245", "off.label": "−30% на перше замовлення",
       "s2.title": "Telegram-бот",
       "s2.text": "Telegram-бот, який відповідає клієнтам і збирає заявки за вас.",
       "s2.l1": "Заявки в Telegram і сповіщення вам",
       "s2.l2": "Відповіді на часті питання за допомогою ШІ",
       "s2.l3": "Можна підключити CRM і запис",
-      "s2.old": "від $100", "s2.price": "від $70",
-      "s2.time": "$280 з CRM і записом",
       "s3.title": "Дашборд",
       "s3.text": "Усі цифри бізнесу на одному екрані, з доступом із телефона.",
       "s3.l1": "Продажі, заявки, соцмережі",
       "s3.l2": "Оновлюється автоматично",
       "s3.l3": "Зрозумілі графіки без Excel",
-      "s3.old": "від $300", "s3.price": "від $210",
       "s4.title": "ШІ-відео",
       "s4.text": "Рекламний ролик до 1 хвилини 9:16 для Reels, TikTok і Shorts. Героїв, світ і настрій вигадуємо разом: ваш бренд оживає, а глядачі залипають до останньої секунди.",
       "s4.l1": "Сценарій, кадри та анімація",
       "s4.l2": "Озвучка і субтитри",
       "s4.l3": "Ваш бренд у кадрі",
-      "s4.old": "від $100", "s4.price": "від $70",
-      "s4.time": "$315 за 5 роликів",
       "s8.title": "Лендінг", "s8.text": "Одна сторінка під одну мету: заявка, продаж або запис.",
       "s8.l1": "Один зрозумілий оффер", "s8.l2": "Форма заявки або кнопка запису", "s8.l3": "Адаптив під телефон",
-      "s8.old": "від $150", "s8.price": "від $105",
       "terms.eyebrow": "Умови", "terms.title": "Умови роботи",
       "terms.l1": "Передоплата 50% до старту, решта 50% після здачі.",
-      "terms.l2": "Комбо «сайт + лід-бот» — одна ціна за сайт і бота разом.",
-      "terms.l4": "Два раунди правок входять у вартість.",
+      "terms.l4": "Два раунди правок включено.",
       "terms.l5": "30 днів після здачі я безкоштовно виправляю помилки.",
-      "terms.l6": "Далі за бажанням підтримка від $60 на місяць.",
-      "terms.l7": "−30% на перше разове замовлення для всіх клієнтів. На щомісячні підписки не поширюється.",
+      "terms.l6": "Далі за бажанням можу взяти сайт або бота на підтримку.",
       "faq.eyebrow": "FAQ", "faq.title": "Поширені питання",
       "faq.q1": "Що потрібно від мене, щоб почати?",
       "faq.a1": "Короткий опис завдання, ваші матеріали (тексти, логотип, фото) і доступи до сервісів, з якими будемо працювати. Решту узгодимо в листуванні.",
-      "faq.q2": "Як влаштована оплата?",
-      "faq.a2": "50% до старту, решта після здачі. Спосіб оплати та реквізити узгодимо до старту.",
+      "faq.q2": "Скільки це коштує?",
+      "faq.a2": "Залежить від завдання. Напишіть мені в Telegram, що потрібно, і я особисто відповім, що можна зробити і скільки це коштуватиме. Оплата: 50% до старту, решта після здачі.",
       "faq.q3": "Що входить після здачі?",
-      "faq.a3": "Два раунди правок і 30 днів безкоштовного виправлення помилок. Далі за бажанням підтримка від $60 на місяць.",
+      "faq.a3": "Два раунди правок і 30 днів безкоштовного виправлення помилок. Далі за бажанням можу взяти проєкт на підтримку.",
       "faq.q4": "Що, якщо в мене вже є сайт або бот?",
-      "faq.a4": "Напишіть, що є і що хочете змінити. Спершу подивлюся і запропоную варіант з ціною в доларах.",
-      "combo.eyebrow": "Найвигідніше",
+      "faq.a4": "Напишіть, що є і що хочете змінити. Спершу подивлюся і запропоную варіант.",
+      "combo.eyebrow": "Усе разом",
       "combo.title": "Сайт + бот для заявок",
       "combo.text": "Сайт приводить клієнтів, бот сам приймає заявки й пише вам у Telegram.",
       "monthly.eyebrow": "Щомісяця",
@@ -1395,21 +1370,16 @@
       "s5.l1": "Правки текстів, цін і фото",
       "s5.l2": "Хостинг і оновлення",
       "s5.l3": "Невеликі доопрацювання сайту або бота",
-      "s5.price": "від $60/міс",
-      "s5.time": "підписка",
       "s6.title": "ШІ-контент за підпискою",
       "s6.text": "Свіжі ролики для соцмереж щомісяця, без зйомок.",
       "s6.l1": "10–12 роликів на місяць",
       "s6.l2": "Reels, TikTok і Shorts",
       "s6.l3": "У стилі вашого бренду",
-      "s6.price": "від $650/міс",
-      "s6.time": "підписка",
       "s7.title": "ШІ-асистент",
       "s7.text": "Бот знає ваш прайс і відповіді на часті питання та сам записує клієнтів.",
       "s7.l1": "У Telegram або на сайті",
       "s7.l2": "Відповідає за прайсом і FAQ",
       "s7.l3": "Записує клієнтів",
-      "s7.old": "від $500", "s7.price": "від $350",
       "work.eyebrow": "Роботи",
       "work.title": "Власні продукти й проєкти",
       "work.lead": "Складні системи, які я побудував з нуля і використовую сам.",
@@ -1461,15 +1431,15 @@
       "process.title": "Чотири кроки від ідеї до запуску",
       "st1.t": "Короткий бриф",
       "st1.p": "Пишете в Telegram або WhatsApp, за 15 хвилин розбираємо завдання.",
-      "st2.t": "Ціна та план",
-      "st2.p": "Надсилаю фіксовану ціну й план. Передоплата 50%.",
+      "st2.t": "Рішення і план",
+      "st2.p": "Надсилаю рішення й план, вартість узгоджуємо в особистих повідомленнях. Передоплата 50%.",
       "st3.t": "Перша версія",
       "st3.p": "Показую робочу версію, вносимо правки разом.",
       "st4.t": "Запуск",
       "st4.p": "Запускаю, передаю доступи і пояснюю, як усім користуватися.",
       "contact.eyebrow": "Контакти",
       "contact.title": "Є завдання? <span class=\"crystal\">Давайте обговоримо</span>",
-      "contact.lead": "Опишіть, що потрібно, у кількох реченнях. Відповім протягом дня і запропоную рішення з ціною.",
+      "contact.lead": "Опишіть, що потрібно, у кількох реченнях. Усі питання, зокрема про вартість, вирішуємо в особистих повідомленнях. Відповім протягом дня.",
       "meta.title": "Animorphi — сайти, автоматизація та ШІ-відео",
       "meta.desc": "Animorphi AI Content Labs: сайти, автоматизація бізнесу, дашборди та ШІ-відео. Ідеї змінюють реальність.",
     }
@@ -1479,6 +1449,7 @@
   I18N.ru = {};
   document.querySelectorAll("[data-i18n]").forEach(el => { I18N.ru[el.dataset.i18n] = el.textContent; });
   document.querySelectorAll("[data-i18n-html]").forEach(el => { I18N.ru[el.dataset.i18nHtml] = el.innerHTML; });
+  I18N.ru["ask.msg"] = "Здравствуйте! Меня интересует: {x}. Что нужно: ";
   I18N.ru["meta.title"] = document.title;
   I18N.ru["meta.desc"] = document.querySelector('meta[name="description"]').content;
 
@@ -1494,6 +1465,11 @@
     });
     document.querySelectorAll("[data-i18n-html]").forEach(el => {
       const v = dict[el.dataset.i18nHtml]; if (v != null) el.innerHTML = v;
+    });
+    // Кнопки «Обсудить» открывают личку в Telegram с готовым началом сообщения
+    document.querySelectorAll("[data-ask]").forEach(el => {
+      const text = dict["ask.msg"].replace("{x}", dict[el.dataset.ask]);
+      if (CONTACTS.telegram) el.href = "https://t.me/" + CONTACTS.telegram.replace(/^@/, "") + "?text=" + encodeURIComponent(text);
     });
     document.documentElement.lang = lang;
     document.title = dict["meta.title"];
